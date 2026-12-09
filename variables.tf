@@ -11,6 +11,9 @@ Optional:
     - kms_key_arn
     - region
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -22,6 +25,10 @@ EOT
     kms_key_arn                        = optional(string)
     region                             = optional(string)
     tags                               = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 

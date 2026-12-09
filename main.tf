@@ -9,5 +9,13 @@ resource "aws_workmail_organization" "workmail_organizations" {
   kms_key_arn                        = each.value.kms_key_arn
   region                             = each.value.region
   tags                               = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
